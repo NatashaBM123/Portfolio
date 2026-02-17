@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="portfolio.css">
+    <title>Portfolio</title>
+</head>
+<body>
+     <!-- NAVBAR -->
+  <nav>
+    <ul class="nav-left">
+      <li><a href="#about" class="link1">About</a></li>
+      <li><a href="#projects" class="link2">Projects</a></li>
+    </ul>
+    <div class="logo">Bontle</div>
+    <ul class="nav-right">
+      <li><a href="#contact" class="link3">Contact</a></li>
+      <li><a href="#blog" class="link4">Blog</a></li>
+    </ul>
+  
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Hello, I'm Bontle!</h1>
+      <p>I specialize in building the "face" of the web. With a background in general IT, I understand how the data flows behind the scenes, but my passion lies in how that data is presented to the user,now i welcome you to my Github portfolio!</p>
+      <a href="journey.pdf" download class="cta-button">MY JOURNEY</a>
+      <div class="social-icons">
+        <a href="https://github.com/NatashaBM123" target="_blank" title="GitHub">
+          <img src="icons8-github-48.png" alt="GitHub">
+        </a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" title="LinkedIn">
+          <img src="icons8-linkedin-48.png" alt="LinkedIn">
+        </a>
+        <a href="https://facebook.com/yourusername" target="_blank" title="facebook">
+          <img src="icons8-facebook-48.png" alt="facebook">
+        </a>
+               <a href="https://instagram.com/yourusername" target="_blank" title="instagram">
+          <img src=" icons8-instagram-48.png" alt="instagram">
+        </a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="glow-ring"></div>
+        <img src="1770815462395.png" alt="Bontle">
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    
+    <div class="about-container">
+      <div class="about-image">
+        <img src="1770815462297.png" alt="Bontle">
+      </div>
+      <div class="about-content">
+        <h2>About me</h2>
+        <p>I love building interactive web applications and bringing ideas to life. I focus on writing clean, maintainable <br> code while exploring new technologies and frameworks.</p>
+        <div class="about-buttons">
+          <a href="mailto:leewnatasha24.com" class="hire-btn">Hire Me</a>
+          <a href="Resume1.pdf"  download class="resume-btn">Resume</a>
+        </div>
+        <div class="skills-container">
+        <div class="skill">
+          <p>HTML</p>
+          <div class="bar">
+            <div class="fill html" data-level="90"></div>
+          </div>
+        </div>
+
+<div class="skill">
+          <p>CSS</p>
+          <div class="bar">
+            <div class="fill css" data-level="80"></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <p>JAVASCRIPT</p>
+          <div class="bar">
+            <div class="fill js" data-level="65"></div>
+          </div>
+        </div>
+        </div>
+
+
+
+    </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>PROJECTS</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>whatsapp clone</h3>
+        <img src="1771173322946.jpg">
+        <p>Short description of your project. Link to GitHub or live demo.</p>
+         <a href="https://github.com/NatashaBM123/WhatsApp-Clone.git">view</a>
+      </div>
+      <div class="project-card">
+      
+        <h3>Weather API</h3>
+         <img src="1771173322928.jpg">
+        <p>Short description of your project. Link to GitHub or live demo.</p>
+          <a href="https://github.com/NatashaBM123/Weather-API.git">view</a>
+      </div>
+      <div class="project-card">
+        <h3>calculator</h3>
+   <img src="Screenshot (1).png" height="380px" >
+        <p>Short description of your project. Link to GitHub or live demo.</p>
+        <a href="https://github.com/NatashaBM123/speech-calc.git">view</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 Bontle. All rights reserved.
+  </footer>
+
+  <script>
+
+   
+  
+      const links=document.querySelectorAll("ul.nav-left a, ul.nav-right a");
+      const popDuration = 1000;
+      const delayBetween = 500;
+
+
+      function popLinks () {
+        links.forEach((link,index)=> {
+          setTimeout(() => {
+            link.classList.add("pop");
+            setTimeout(() => {
+              link.classList.remove("pop");
+            }, popDuration);
+          },index * delayBetween);
+        });
+      }
+
+      function loopPop() {
+        popLinks();
+        const totalDuration = popDuration + (links.length -1) * delayBetween;
+        setTimeout(loopPop,totalDuration + 500);
+      }
+    
+      loopPop()
+
+      const fills = document.querySelectorAll(".fill");
+
+      window.onload = () => {
+        fills.forEach(fill => {
+          const level = fill.getAttribute("data-level");
+          fill.style.width = level + "%";
+        });
+      };
+
+  </script>
+</body>
+</html>
